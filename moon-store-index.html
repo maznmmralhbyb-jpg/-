@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#21152f">
+  <meta name="description" content="MOON مون - متجر العبايات والأحذية والشنط النسائية">
+  <title>MOON | مون للأناقة النسائية</title>
+  <style>
+    :root{--ink:#24172f;--purple:#39244d;--plum:#5b3b70;--gold:#c9a45c;--cream:#fbf8f2;--muted:#817987;--white:#fff;--line:#eee7df}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--cream);color:var(--ink)}
+    button,input,select{font:inherit}button,a{cursor:pointer}a{text-decoration:none;color:inherit}
+    .topbar{background:var(--ink);color:#fff;text-align:center;padding:9px 12px;font-size:12px;letter-spacing:.2px}
+    header{position:sticky;top:0;z-index:20;background:#fffF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+    .nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:13px 22px;gap:18px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:25px;letter-spacing:2px;color:var(--purple)}
+    .moon{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--purple);color:var(--gold);font-size:25px}
+    .navlinks{display:flex;gap:25px;font-size:14px;color:#4d4354}.navlinks a:hover{color:var(--gold)}
+    .actions{display:flex;gap:9px;align-items:center}.iconbtn{border:1px solid var(--line);background:white;border-radius:50px;padding:10px 13px;color:var(--purple);position:relative}
+    .count{position:absolute;top:-7px;left:-5px;background:var(--gold);color:#21152f;border-radius:50%;font-size:10px;width:18px;height:18px;display:grid;place-items:center}
+    .menu{display:none}
+    .hero{max-width:1200px;margin:24px auto 0;padding:0 22px}
+    .heroBox{min-height:490px;border-radius:25px;overflow:hidden;position:relative;background:#34233e;display:flex;align-items:center}
+    .heroBox:before{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(25,15,34,.94) 0%,rgba(38,24,48,.72) 43%,rgba(30,20,38,.08) 100%);z-index:1}
+    .heroImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}
+    .heroText{position:relative;z-index:2;color:#fff;padding:55px;max-width:580px}
+    .eyebrow{color:var(--gold);font-size:13px;letter-spacing:3px;font-weight:bold}
+    h1{font-size:clamp(36px,5vw,64px);line-height:1.25;margin:15px 0}
+    .heroText p{line-height:2;color:#eee5f0;font-size:16px;max-width:430px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:30px;padding:14px 25px;background:var(--gold);color:#21152f;font-weight:bold;margin-top:16px;transition:.2s}
+    .btn:hover{transform:translateY(-2px);filter:brightness(1.05)}.btn.outline{background:transparent;border:1px solid #fff;color:#fff;margin-right:8px}
+    .section{max-width:1200px;margin:68px auto;padding:0 22px}.sectionHead{display:flex;align-items:end;justify-content:space-between;margin-bottom:25px;gap:15px}
+    .sectionHead h2{font-size:29px;margin:0 0 8px;color:var(--purple)}.sectionHead p{margin:0;color:var(--muted);font-size:13px}
+    .categories{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .category{height:280px;position:relative;overflow:hidden;border-radius:19px;background:#ddd;cursor:pointer}
+    .category img{width:100%;height:100%;object-fit:cover;transition:.5s}.category:hover img{transform:scale(1.06)}
+    .category:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(25,15,34,.8))}
+    .category span{position:absolute;z-index:2;bottom:23px;right:24px;color:white;font-size:23px;font-weight:bold}
+    .filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid #dfd5e4;background:#fff;border-radius:25px;padding:9px 17px;color:var(--purple);font-size:13px}.filter.active,.filter:hover{background:var(--purple);color:#fff}
+    .products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .product{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:.2s}.product:hover{transform:translateY(-4px);box-shadow:0 12px 28px #2c18300d}
+    .productPic{height:270px;position:relative;background:#eee}.productPic img{width:100%;height:100%;object-fit:cover}
+    .tag{position:absolute;top:12px;right:12px;background:#fff;color:var(--purple);padding:6px 10px;border-radius:20px;font-size:11px}
+    .productInfo{padding:15px}.productInfo h3{font-size:15px;margin:0 0 9px}.price{color:var(--plum);font-weight:bold}.old{color:#aaa;text-decoration:line-through;font-size:12px;margin-right:7px}
+    .add{width:100%;border:1px solid var(--purple);background:#fff;color:var(--purple);padding:10px;border-radius:25px;margin-top:13px}.add:hover{background:var(--purple);color:#fff}
+    .banner{background:var(--purple);color:white;border-radius:22px;padding:38px;display:flex;justify-content:space-between;align-items:center;gap:20px;overflow:hidden}
+    .banner h2{font-size:27px;margin:0 0 10px}.banner p{color:#e4dce9;line-height:1.8;margin:0}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px;text-align:center}.feature b{display:block;margin:10px 0}.feature span{font-size:13px;color:var(--muted);line-height:1.8}
+    footer{background:#20152b;color:#eee;padding:45px 22px 20px;margin-top:70px}.footerInner{max-width:1200px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px}.footerInner p,.footerInner a{color:#cfc4d5;font-size:13px;line-height:2}.footerInner h3{color:var(--gold)}.copyright{text-align:center;border-top:1px solid #ffffff22;margin:30px auto 0;padding-top:18px;color:#b9acbf;font-size:12px}
+    .overlay{display:none;position:fixed;inset:0;background:#160e1dcc;z-index:50}.overlay.show{display:block}.cart{position:absolute;top:0;left:0;height:100%;width:min(420px,92vw);background:#fff;padding:22px;overflow:auto}
+    .cartHead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}.close{border:0;background:#f2edf4;border-radius:50%;width:35px;height:35px}
+    .cartItem{display:flex;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}.cartItem img{width:70px;height:80px;object-fit:cover;border-radius:9px}.cartItem small{display:block;color:var(--muted);margin-top:8px}.qty{display:flex;gap:10px;align-items:center;margin-top:8px}.qty button{border:1px solid var(--line);background:white;border-radius:50%;width:25px;height:25px}
+    .total{display:flex;justify-content:space-between;font-weight:bold;font-size:18px;margin:22px 0}.checkout{width:100%;margin:0}
+    .modal{display:none;position:fixed;inset:0;background:#160e1dcc;z-index:60;place-items:center;padding:18px}.modal.show{display:grid}.modalBox{background:white;border-radius:18px;padding:24px;width:min(480px,100%);max-height:90vh;overflow:auto}.modalBox h2{margin-top:0}.field{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;margin:7px 0 13px}.hint{font-size:12px;color:var(--muted);line-height:1.8}
+    @media(max-width:850px){.navlinks{display:none}.menu{display:inline-block}.heroBox{min-height:420px}.heroText{padding:30px}.products{grid-template-columns:repeat(2,1fr)}.productPic{height:230px}.categories{gap:10px}.category{height:210px}.footerInner{grid-template-columns:1fr 1fr}}
+    @media(max-width:520px){.nav{padding:11px 14px}.brand{font-size:21px}.hero{padding:0 12px}.heroBox{min-height:430px}.heroText{padding:25px}.heroText p{font-size:14px}.section{margin:48px auto;padding:0 14px}.sectionHead{align-items:start;flex-direction:column}.categories{grid-template-columns:1fr}.category{height:220px}.products{gap:10px}.productPic{height:190px}.productInfo{padding:11px}.productInfo h3{font-size:13px}.banner{padding:25px;display:block}.features{grid-template-columns:1fr}.footerInner{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="topbar">أناقتك تبدأ من مون ✦ توصيل لجميع المناطق — أضيفي لمسة من القمر إلى إطلالتك</div>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="#"><span class="moon">☾</span><span>MOON</span></a>
+      <div class="navlinks"><a href="#home">الرئيسية</a><a href="#categories">الأقسام</a><a href="#products">تسوقي الآن</a><a href="#about">عن مون</a><a href="#contact">تواصل معنا</a></div>
+      <div class="actions"><button class="iconbtn menu" onclick="document.querySelector('.navlinks').style.display='flex'">☰</button><button class="iconbtn" onclick="openCart()">حقيبتي <span class="count" id="cartCount">0</span></button></div>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="heroBox">
+        <img class="heroImg" src="https://images.unsplash.com/photo-1585487000160-6ebcfcek0d?auto=format&fit=crop&w=1800&q=85" alt="إطلالة أزياء نسائية أنيقة" onerror="this.src='https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1800&q=85'">
+        <div class="heroText">
+          <div class="eyebrow">MOON • ELEGANCE</div>
+          <h1>كوني أنتِ<br>حكاية الأناقة</h1>
+          <p>اختاري إطلالتك من تشكيلتنا المختارة من العبايات الراقية، والأحذية والحقائب النسائية التي تكمل أناقتك في كل مناسبة.</p>
+          <a class="btn" href="#products">اكتشفي التشكيلة ←</a>
+          <a class="btn outline" href="#categories">تصفحي الأقسام</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="sectionHead"><div><h2>تسوقي حسب القسم</h2><p>كل ما تحبينه في مكان واحد</p></div></div>
+      <div class="categories">
+        <a class="category" href="#products" onclick="setFilter('عبايات')"><img src="https://images.unsplash.com/photo-1583391733956-6c78276477e8?auto=format&fit=crop&w=900&q=80" alt="عبايات نسائية"><span>العبايات</span></a>
+        <a class="category" href="#products" onclick="setFilter('أحذية')"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=80" alt="أحذية نسائية"><span>الأحذية النسائية</span></a>
+        <a class="category" href="#products" onclick="setFilter('شنط')"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=80" alt="حقائب نسائية"><span>الشنط النسائية</span></a>
+      </div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="sectionHead"><div><h2>اختيارات مون</h2><p>قطع أنيقة اختيرت بعناية لتناسب ذوقك</p></div><div class="filters"><button class="filter active" onclick="setFilter('الكل',this)">الكل</button><button class="filter" onclick="setFilter('عبايات',this)">عبايات</button><button class="filter" onclick="setFilter('أحذية',this)">أحذية</button><button class="filter" onclick="setFilter('شنط',this)">شنط</button></div></div>
+      <div class="products" id="productGrid"></div>
+    </section>
+
+    <section class="section">
+      <div class="banner"><div><h2>أناقة تليق بكِ… من مون</h2><p>اكتشفي قطعك المفضلة واجعلي كل يوم مناسبة للأناقة.</p></div><a class="btn" href="#products">تسوقي الآن</a></div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="sectionHead"><div><h2>تجربة تسوق مريحة</h2><p>نهتم بتفاصيل تجربتك من أول اختيار حتى استلام طلبك</p></div></div>
+      <div class="features">
+        <div class="feature"><div style="font-size:30px">✦</div><b>تشكيلة مختارة</b><span>عبايات وأحذية وحقائب بتصاميم متنوعة.</span></div>
+        <div class="feature"><div style="font-size:30px">♡</div><b>طلب سهل وسريع</b><span>أضيفي المنتجات إلى حقيبتك وأرسلي طلبك بسهولة.</span></div>
+        <div class="feature"><div style="font-size:30px">☾</div><b>خدمة تهتم بكِ</b><span>تواصلي معنا للاستفسار عن المقاسات والتوفر والتوصيل.</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="footerInner">
+      <div><div class="brand" style="color:white"><span class="moon">☾</span> MOON</div><p>مون — وجهتك للأناقة النسائية. عبايات وأحذية وشنط مختارة لتكملي إطلالتك بذوقك الخاص.</p></div>
+      <div><h3>روابط سريعة</h3><p><a href="#home">الرئيسية</a><br><a href="#categories">الأقسام</a><br><a href="#products">المنتجات</a></p></div>
+      <div><h3>خدمة العملاء</h3><p>للاستفسارات والطلبات تواصلي معنا عبر واتساب.<br><a id="footerWhatsapp" href="#" target="_blank">مراسلة مون على واتساب</a></p></div>
+    </div>
+    <div class="copyright">© <span id="year"></span> MOON مون — جميع الحقوق محفوظة</div>
+  </footer>
+
+  <div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()">
+    <aside class="cart"><div class="cartHead"><h2>حقيبة التسوق</h2><button class="close" onclick="closeCart()">✕</button></div><div id="cartItems"></div><div class="total"><span>الإجمالي</span><span id="cartTotal">0 ر.س</span></div><button class="btn checkout" onclick="checkout()">إتمام الطلب عبر واتساب</button><p class="hint">الأسعار المعروضة تجريبية ويمكن تعديلها من بيانات المنتجات داخل الكود قبل الإطلاق.</p></aside>
+  </div>
+
+  <div class="modal" id="checkoutModal"><div class="modalBox"><div class="cartHead"><h2>بيانات التوصيل</h2><button class="close" onclick="closeCheckout()">✕</button></div><label>الاسم الكامل</label><input class="field" id="customerName" placeholder="اكتبي اسمك"><label>رقم الجوال</label><input class="field" id="customerPhone" placeholder="05xxxxxxxx" inputmode="tel"><label>المدينة والعنوان</label><input class="field" id="customerAddress" placeholder="المدينة، الحي، العنوان"><label>طريقة الدفع</label><select class="field" id="payment"><option>الدفع عند الاستلام (يؤكد بعد تفعيل الخدمة)</option><option>تحويل بنكي (تضاف بيانات الحساب لاحقاً)</option></select><button class="btn checkout" onclick="sendOrder()">إرسال الطلب</button><p class="hint">هذا النموذج يجهز رسالة الطلب على واتساب. لا توجد بوابة دفع إلكترونية مربوطة في هذه النسخة.</p></div></div>
+
+  <script>
+    // عدّلي المنتجات والأسعار والصور من هنا. الأسعار الحالية أمثلة تجريبية.
+    const WHATSAPP_NUMBER = "9665XXXXXXXX"; // استبدلي X برقم واتساب المتجر مع مفتاح الدولة، دون علامة +
+    const products = [
+      {id:1,name:"عباية مون الكلاسيكية",cat:"عبايات",price:249,tag:"الأكثر أناقة",img:"https://images.unsplash.com/photo-1583391733956-6c78276477e8?auto=format&fit=crop&w=800&q=80"},
+      {id:2,name:"عباية سوداء بتفاصيل ناعمة",cat:"عبايات",price:289,tag:"جديد",img:"https://images.unsplash.com/photo-1590736969955-71cc94901144?auto=format&fit=crop&w=800&q=80"},
+      {id:3,name:"حذاء نسائي أنيق",cat:"أحذية",price:179,tag:"اختيار مميز",img:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=800&q=80"},
+      {id:4,name:"حذاء بكعب للمناسبات",cat:"أحذية",price:219,tag:"أناقة",img:"https://images.unsplash.com/photo-1535043934128-cf0b28d4c7b4?auto=format&fit=crop&w=800&q=80"},
+      {id:5,name:"حقيبة مون اليومية",cat:"شنط",price:199,tag:"الأكثر طلباً",img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80"},
+      {id:6,name:"حقيبة كتف راقية",cat:"شنط",price:229,tag:"جديد",img:"https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=80"}
+    ];
+    let cart=[];
+    const money=n=>new Intl.NumberFormat('ar-SA').format(n)+" ر.س";
+    function renderProducts(filter="الكل"){
+      const list=filter==="الكل"?products:products.filter(p=>p.cat===filter);
+      document.getElementById("productGrid").innerHTML=list.map(p=>`<article class="product"><div class="productPic"><img src="${p.img}" alt="${p.name}" onerror="this.src='https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80'"><span class="tag">${p.tag}</span></div><div class="productInfo"><h3>${p.name}</h3><span class="price">${money(p.price)}</span><button class="add" onclick="addToCart(${p.id})">＋ أضيفي للحقيبة</button></div></article>`).join("");
+    }
+    function setFilter(filter,btn){
+      renderProducts(filter);
+      document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b.textContent.trim()===(filter==="الكل"?"الكل":filter)));
+    }
+    function addToCart(id){const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});updateCart();openCart()}
+    function updateCart(){
+      document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
+      document.getElementById("cartTotal").textContent=money(cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0));
+      document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>{const p=products.find(y=>y.id===x.id);return `<div class="cartItem"><img src="${p.img}" alt=""><div style="flex:1"><b>${p.name}</b><small>${money(p.price)}</small><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button>${x.qty}<button onclick="changeQty(${p.id},1)">＋</button><button style="margin-right:auto;border:0;color:#a44" onclick="removeItem(${p.id})">حذف</button></div></div></div>`}).join(""):'<p class="hint">حقيبتك فارغة حالياً. اختاري ما يعجبك من التشكيلة.</p>';
+    }
+    function changeQty(id,n){const x=cart.find(a=>a.id===id);if(!x)return;x.qty+=n;if(x.qty<1)cart=cart.filter(a=>a.id!==id);updateCart()}
+    function removeItem(id){cart=cart.filter(a=>a.id!==id);updateCart()}
+    function openCart(){document.getElementById("cartOverlay").classList.add("show")}
+    function closeCart(){document.getElementById("cartOverlay").classList.remove("show")}
+    function checkout(){if(!cart.length){alert("أضيفي منتجاً إلى الحقيبة أولاً");return}closeCart();document.getElementById("checkoutModal").classList.add("show")}
+    function closeCheckout(){document.getElementById("checkoutModal").classList.remove("show")}
+    function sendOrder(){
+      const name=document.getElementById("customerName").value.trim(),phone=document.getElementById("customerPhone").value.trim(),address=document.getElementById("customerAddress").value.trim(),payment=document.getElementById("payment").value;
+      if(!name||!phone||!address){alert("فضلاً أدخلي الاسم ورقم الجوال والعنوان");return}
+      const lines=cart.map(x=>{const p=products.find(y=>y.id===x.id);return `- ${p.name} × ${x.qty} = ${money(p.price*x.qty)}`}).join("%0A");
+      const total=cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0);
+      const msg=`طلب جديد من متجر MOON%0Aالاسم: ${encodeURIComponent(name)}%0Aالجوال: ${encodeURIComponent(phone)}%0Aالعنوان: ${encodeURIComponent(address)}%0Aالمنتجات:%0A${lines}%0Aالإجمالي: ${encodeURIComponent(money(total))}%0Aالدفع: ${encodeURIComponent(payment)}`;
+      if(WHATSAPP_NUMBER.includes("X")){alert("قبل استقبال الطلبات، ضعي رقم واتساب المتجر الصحيح داخل الكود مكان X في WHATSAPP_NUMBER.");return}
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`,"_blank");
+    }
+    document.getElementById("year").textContent=new Date().getFullYear();
+    document.getElementById("footerWhatsapp").href=`https://wa.me/${WHATSAPP_NUMBER}`;
+    renderProducts();updateCart();
+  </script>
+</body>
+</html>
